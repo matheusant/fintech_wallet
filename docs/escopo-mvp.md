@@ -58,8 +58,8 @@ As regras se aplicam às transferências internas do primeiro MVP funcional.
 - **Validação.** A interface pode usar o saldo exibido para validar o valor. O backend faz a validação definitiva antes de efetivar a transferência.
 
 Os controles de acesso e de tentativas na busca ficam para o planejamento
-técnico, considerando o risco de revelar se uma conta existe. A atomicidade
-e a idempotência das transferências continuam pendentes na P-07.
+técnico, considerando o risco de revelar se uma conta existe. As garantias de
+atomicidade e idempotência estão em [Registro de movimentações](#registro-de-movimentações).
 
 ## Status e comprovante
 
@@ -76,5 +76,19 @@ obrigatórias da seção 11, que o omite. O comprovante faz parte do fluxo de
 sucesso do primeiro MVP funcional.
 
 Os detalhes de persistência, implementação das transições e consulta de
-status ficam para o planejamento técnico. Atomicidade e idempotência
-continuam pendentes na P-07.
+status ficam para o planejamento técnico. As garantias de atomicidade
+e idempotência estão em [Registro de movimentações](#registro-de-movimentações).
+
+## Registro de movimentações
+
+Decisão aprovada para a P-07 no [registro de pendências](PENDENCIAS.md).
+As regras se aplicam às transferências internas do primeiro MVP funcional.
+
+- **Registro.** Cada transferência tem um identificador que permite consultar seu status e relacioná-la às movimentações das contas de origem e destino. Uma transferência concluída gera um débito na origem e um crédito no destino, visíveis nos respectivos extratos.
+- **Atomicidade.** O débito, o crédito, os registros das movimentações e a conclusão da transferência são confirmados em conjunto. Uma falha não pode deixar o débito confirmado sem o crédito correspondente nem o crédito confirmado sem o débito.
+- **Idempotência.** Cada intenção de transferência usa uma chave de idempotência. Ao receber a mesma solicitação com a mesma chave, o backend retorna o resultado ou o estado já associado, sem criar outra transferência nem repetir o débito e o crédito. O backend rejeita a reutilização da chave com dados diferentes. Uma nova transferência intencional usa uma nova chave. Se o resultado for desconhecido, o app consulta o status antes de permitir nova tentativa, conforme [Status e comprovante](#status-e-comprovante).
+- **Concorrência.** O backend protege o saldo contra transferências concorrentes. Com saldo de R$ 100,00 e duas solicitações de R$ 80,00, no máximo uma pode ser concluída.
+- **Rejeições.** A tentativa fica registrada para consulta de status e aparece no extrato como “Rejeitada”, sem gerar débito, crédito ou alteração de saldo.
+
+A escolha do banco e dos mecanismos de transação e controle de concorrência
+fica para o planejamento técnico na P-10. O contrato interno fica para a P-11.
