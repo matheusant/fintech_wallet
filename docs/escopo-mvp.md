@@ -3,7 +3,7 @@
 Decisão aprovada para a P-01 no [registro de pendências](PENDENCIAS.md).
 
 - **Funcionalidades incluídas.** Cadastro, login, conta fictícia, consulta de saldo, extrato e transferências internas entre usuários fictícios do aplicativo.
-- **Saldo inicial.** Cada conta terá um saldo fictício inicial para testes. O valor e as regras detalhadas serão definidos na P-04.
+- **Saldo inicial.** Cada conta recebe um saldo fictício para testes, conforme a regra em [Saldo e extrato](#saldo-e-extrato).
 - **Adicionar dinheiro.** A funcionalidade fica fora do primeiro MVP. O botão não deve aparecer nessa versão.
 - **Pluggy e Kobana.** As integrações ficam para incrementos posteriores. Os recursos de cada provedor serão confirmados na documentação oficial antes da definição das integrações, conforme a P-09.
 
@@ -33,5 +33,17 @@ Decisão aprovada para a P-03 no [registro de pendências](PENDENCIAS.md).
 
 A implementação, o armazenamento e a renovação da sessão, os tipos de
 token e os tempos de expiração ficam para o planejamento técnico.
-O comportamento do saldo e do extrato sem conexão continua pendente
-na P-04.
+O comportamento do saldo e do extrato sem conexão está descrito em
+[Saldo e extrato](#saldo-e-extrato).
+
+## Saldo e extrato
+
+Decisão aprovada para a P-04 no [registro de pendências](PENDENCIAS.md).
+
+- **Saldo inicial.** Ao criar cada conta, o backend sorteia um saldo fictício entre R\$ 1.000,00 e R\$ 10.000,00, incluindo os limites. Cada conta tem seu próprio sorteio e contas diferentes podem receber valores iguais. O crédito aparece no extrato como “Saldo inicial demonstrativo”.
+- **Saldo confirmado.** O backend calcula e confirma o saldo. Créditos confirmados aumentam o saldo e débitos confirmados o diminuem.
+- **Extrato.** O extrato mostra as movimentações mais recentes primeiro. O usuário pode combinar o filtro de período com o de tipo, que oferece “Todas”, “Entradas” e “Saídas”.
+- **Sem conexão.** Se a conexão cair enquanto o usuário já estiver na carteira, o aplicativo pode mostrar os últimos dados disponíveis, indicando que estão desatualizados e exibindo a data e a hora da última atualização. Novas transferências exigem conexão. Ao reabrir o aplicativo, o acesso à carteira exige confirmação online da [sessão](#sessão), conforme a P-03.
+
+Os detalhes de persistência, cálculo do saldo e implementação do sorteio
+ficam para o planejamento técnico.
