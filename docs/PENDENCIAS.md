@@ -8,7 +8,7 @@ aprovada e sua referência no requisito ou no registro de arquitetura pertinente
 | ID | Área | Origem | Decisão esperada | Etapa responsável | Estado |
 | --- | --- | --- | --- | --- | --- |
 | P-01 | Escopo funcional | §§ 5.4, 11, 13 e 14 | [Escopo aprovado do primeiro MVP funcional](escopo-mvp.md). | Esclarecimento de ambiguidades | Resolvida |
-| P-02 | Login, cadastro e perfil | §§ 4, 5.2, 5.3, 5.12, 8 e 13 | Definir campos obrigatórios, uso de CPF fictício, destino após o cadastro e alcance da recuperação de senha no MVP. | Esclarecimento de ambiguidades | Aberta |
+| P-02 | Login, cadastro e perfil | §§ 4, 5.2, 5.3, 5.12, 8 e 13 | [Decisão aprovada de cadastro e login](escopo-mvp.md#cadastro-e-login). | Esclarecimento de ambiguidades | Resolvida |
 | P-03 | Sessão | §§ 5.2, 5.12 e 8 | Definir o ciclo da sessão, incluindo expiração, restauração e saída. | Esclarecimento de ambiguidades | Aberta |
 | P-04 | Saldo e extrato | §§ 5.4–5.6, 7 e 8 | Definir saldo inicial, regras de cálculo, ordenação, combinação de filtros e quais dados podem ser exibidos offline. | Esclarecimento de ambiguidades | Aberta |
 | P-05 | Destinatários e valores | §§ 5.7–5.9 | Definir critérios de busca e visibilidade de destinatários, limites e taxas. | Esclarecimento de ambiguidades | Aberta |
