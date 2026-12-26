@@ -1,45 +1,51 @@
 # Fintech Wallet
 
-Fintech Wallet is an Android portfolio project in early development. It explores
-how a digital wallet can make balances, transaction history, and transfers easy
-to understand. The repository currently contains the Android starter project,
-the product specification, and the development workflow.
+O Fintech Wallet é um projeto Android de portfólio em fase inicial de
+desenvolvimento. O objetivo é explorar como uma carteira digital pode
+apresentar saldos, histórico de transações e transferências com clareza.
+O repositório contém a base do aplicativo Android, a especificação do
+produto e o fluxo de desenvolvimento.
 
-## Planned scope
+## Escopo planejado
 
-- Account registration and sign-in
-- Wallet balance, transaction history, and transaction details
-- Internal transfers between fictional accounts, with review and status tracking
-- Simulated external operations in sandbox environments
+- Cadastro de conta e acesso à carteira
+- Consulta de saldo, histórico e detalhes das transações
+- Transferências internas entre contas fictícias, com revisão dos dados
+  e acompanhamento da situação da operação
+- Simulação de operações externas em ambientes sandbox
 
-All accounts and transactions are for demonstration. The project will use
-fictional data and will never move real money.
+Todas as contas e transações são demonstrativas. O projeto usará dados
+fictícios e nunca movimentará dinheiro real.
 
-## Technology and architecture
+## Tecnologias e arquitetura
 
-| Area | Configured today | Planned |
+| Área | Configurado hoje | Planejado |
 | --- | --- | --- |
-| Android | Kotlin, Gradle, Jetpack Compose, and Material 3 | MVVM, Clean Architecture, Hilt, Retrofit, OkHttp, Coroutines, Flow, StateFlow, Room, and Navigation Compose |
-| Backend | — | Python and FastAPI. The database is still to be selected. |
-| External integrations | — | Pluggy and Kobana are planned sandbox integrations. Supported capabilities will be confirmed against each provider’s official documentation. |
+| Android | Kotlin, Gradle, Jetpack Compose e Material 3 | MVVM, Clean Architecture, Hilt, Retrofit, OkHttp, Coroutines, Flow, StateFlow, Room e Navigation Compose |
+| Backend | — | Python e FastAPI. O banco de dados ainda será definido. |
+| Integrações externas | — | Pluggy e Kobana em ambiente sandbox. Os recursos disponíveis serão confirmados na documentação oficial de cada provedor. |
 
-The Android app will use MVVM and Clean Architecture to separate presentation,
-domain rules, and data access. The backend will separate HTTP routes and schemas
-from business rules, persistence, and provider integrations. The backend will
-validate financial operations and confirm their status.
+O aplicativo Android usará MVVM e Clean Architecture para separar
+apresentação, regras de domínio e acesso a dados. O backend manterá
+as rotas e os esquemas HTTP separados das regras de negócio, da
+persistência e das integrações com provedores. O backend validará
+as operações financeiras e confirmará sua situação.
 
-## Development workflow
+## Fluxo de desenvolvimento
 
-The project follows Spec-Driven Development (SDD). Work moves from requirements
-and clarification through technical planning, task breakdown, incremental
-implementation, testing, code review, and human approval.
+O projeto segue o desenvolvimento orientado por especificação
+(Spec-Driven Development, SDD). O trabalho passa pela especificação
+de requisitos, pelo esclarecimento de ambiguidades, pelo planejamento
+técnico, pela divisão em tarefas, pela implementação incremental,
+pelos testes, pela revisão de código e pela aprovação humana.
 
-- [Product and UI specification](docs/SPEC.md)
-- [Spec-Driven Development workflow](docs/SDD.md)
-- [Open decisions](docs/PENDENCIAS.md)
-- [Agent guidelines](AGENTS.md)
+- [Especificação do produto e da interface](docs/SPEC.md)
+- [Fluxo de desenvolvimento orientado por especificação](docs/SDD.md)
+- [Decisões pendentes](docs/PENDENCIAS.md)
+- [Orientações para agentes](AGENTS.md)
 
-Work starts on a `feature/*` branch created from `develop`. Feature branches
-return to `develop` through pull requests, and reviewed releases move from
-`develop` to `main`. Commits follow Conventional Commits, for example
-`docs(readme): describe the planned wallet architecture`.
+O trabalho começa em uma branch `feature/*` criada a partir de `develop`.
+As mudanças voltam para `develop` por meio de pull requests. As versões
+revisadas são integradas de `develop` para `main`. Os commits seguem a
+convenção Conventional Commits, com descrições em português do Brasil.
+Um exemplo é `docs(readme): descrever a arquitetura planejada da carteira`.

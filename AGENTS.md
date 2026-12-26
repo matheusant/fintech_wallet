@@ -13,8 +13,29 @@
 
 Trabalhe na etapa autorizada. Antes de criar ou modificar arquivos,
 obtenha aprovação para o conjunto de mudanças. Alterações em Gradle ou
-dependências exigem aprovação explícita. Escreva a documentação e explique
-as decisões técnicas em português.
+dependências exigem aprovação explícita.
+
+## Idioma e controle de versão
+
+Escreva a documentação do projeto, incluindo o README, e explique as
+decisões técnicas em português do Brasil.
+
+Escreva as mensagens de commit em português do Brasil e siga a convenção
+Conventional Commits. Mantenha os tipos padronizados em inglês: `feat`,
+`fix`, `docs`, `chore`, `test`, `refactor`, `ci` e `build`. Use o formato
+`tipo(escopo): descrição`, com escopo opcional. Quando houver corpo na
+mensagem, escreva-o também em português do Brasil.
+
+Exemplos:
+
+- `feat(extrato): adicionar filtro por período`
+- `fix(sessao): tratar autenticação expirada`
+- `docs(readme): traduzir a apresentação do projeto`
+- `chore(repositorio): organizar regras de exclusão`
+- `test(transferencia): cobrir tentativa de envio duplicado`
+
+Obtenha autorização explícita do responsável pelo projeto antes de
+executar qualquer commit ou push.
 
 ## Requisitos e rastreabilidade
 
