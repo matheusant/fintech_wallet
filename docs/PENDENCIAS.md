@@ -12,7 +12,7 @@ aprovada e sua referência no requisito ou no registro de arquitetura pertinente
 | P-03 | Sessão | §§ 5.2, 5.12 e 8 | [Decisão aprovada sobre a sessão](escopo-mvp.md#sessão). | Esclarecimento de ambiguidades | Resolvida |
 | P-04 | Saldo e extrato | §§ 5.4–5.6, 7 e 8 | [Decisão aprovada sobre saldo e extrato](escopo-mvp.md#saldo-e-extrato). | Esclarecimento de ambiguidades | Resolvida |
 | P-05 | Destinatários e valores | §§ 5.7–5.9 | [Decisão aprovada sobre destinatários e valores](escopo-mvp.md#destinatários-e-valores). | Esclarecimento de ambiguidades | Resolvida |
-| P-06 | Status e comprovante | §§ 5.6, 5.9–5.11, 8, 11 e 13 | Definir transições de status e disponibilidade do comprovante. O fluxo C inclui comprovante e a lista de telas obrigatórias da seção 11 o omite. | Esclarecimento de ambiguidades | Aberta |
+| P-06 | Status e comprovante | §§ 5.6, 5.9–5.11, 8, 11 e 13 | [Decisão aprovada sobre status e comprovante](escopo-mvp.md#status-e-comprovante). | Esclarecimento de ambiguidades | Resolvida |
 | P-07 | Registro de movimentações | §§ 5.4–5.6, 5.8, 5.9 e 8 | Definir o modelo de movimentações e como garantir atomicidade e idempotência nas transferências. | Planejamento técnico | Aberta |
 | P-08 | Persistência local | §§ 5.4 e 8 | Definir o que o Room pode armazenar e como atualizar e limpar os dados locais, conforme o comportamento offline aprovado. | Planejamento técnico | Aberta |
 | P-09 | Pluggy e Kobana | §§ 1, 5.6, 5.7, 8 e 10. Provedores indicados na solicitação do projeto. | Confirmar na documentação oficial o papel de cada provedor, as operações disponíveis em sandbox e como acompanhar seus resultados. Definir em qual incremento entra cada integração confirmada. | Planejamento técnico | Aberta |

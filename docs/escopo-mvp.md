@@ -60,3 +60,21 @@ As regras se aplicam às transferências internas do primeiro MVP funcional.
 Os controles de acesso e de tentativas na busca ficam para o planejamento
 técnico, considerando o risco de revelar se uma conta existe. A atomicidade
 e a idempotência das transferências continuam pendentes na P-07.
+
+## Status e comprovante
+
+Decisão aprovada para a P-06 no [registro de pendências](PENDENCIAS.md).
+As regras se aplicam às transferências internas do primeiro MVP funcional.
+
+- **Status.** A transferência pode estar “Pendente”, “Concluída” ou “Rejeitada”. Uma transferência pendente pode passar para concluída ou rejeitada. Se o processamento for imediato, a primeira resposta pode indicar um desses dois resultados. O app só exibe “Concluída” depois que o backend confirma a transferência e o registro das movimentações. “Rejeitada” indica que o backend recusou a operação, por exemplo, por saldo insuficiente.
+- **Resultado desconhecido.** Se uma falha de comunicação após o envio impedir a confirmação, o app exibe “Não foi possível confirmar o resultado” e consulta o status antes de permitir uma nova tentativa. Essa é uma condição observada pelo app e não exige, por si só, um status persistido da transferência.
+- **Comprovante.** Disponível somente para transferências concluídas, exibe valor, destinatário, data, identificador e status. Pode ser aberto pela tela de resultado ou pelo detalhe da movimentação no extrato. No primeiro MVP, o comprovante é exibido dentro do app. Compartilhamento e geração de PDF ficam para uma etapa posterior.
+
+A decisão esclarece a diferença entre o fluxo C da seção 13 do
+[SPEC](SPEC.md), que inclui o comprovante, e a lista original de telas
+obrigatórias da seção 11, que o omite. O comprovante faz parte do fluxo de
+sucesso do primeiro MVP funcional.
+
+Os detalhes de persistência, implementação das transições e consulta de
+status ficam para o planejamento técnico. Atomicidade e idempotência
+continuam pendentes na P-07.
