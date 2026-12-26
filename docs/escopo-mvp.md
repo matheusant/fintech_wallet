@@ -43,7 +43,7 @@ Decisão aprovada para a P-04 no [registro de pendências](PENDENCIAS.md).
 - **Saldo inicial.** Ao criar cada conta, o backend sorteia um saldo fictício entre R\$ 1.000,00 e R\$ 10.000,00, incluindo os limites. Cada conta tem seu próprio sorteio e contas diferentes podem receber valores iguais. O crédito aparece no extrato como “Saldo inicial demonstrativo”.
 - **Saldo confirmado.** O backend calcula e confirma o saldo. Créditos confirmados aumentam o saldo e débitos confirmados o diminuem.
 - **Extrato.** O extrato mostra as movimentações mais recentes primeiro. O usuário pode combinar o filtro de período com o de tipo, que oferece “Todas”, “Entradas” e “Saídas”.
-- **Sem conexão.** Se a conexão cair enquanto o usuário já estiver na carteira, o aplicativo pode mostrar os últimos dados disponíveis, indicando que estão desatualizados e exibindo a data e a hora da última atualização. Novas transferências exigem conexão. Ao reabrir o aplicativo, o acesso à carteira exige confirmação online da [sessão](#sessão), conforme a P-03.
+- **Sem conexão.** Se a conexão cair enquanto o usuário já estiver na carteira, o aplicativo pode mostrar os últimos dados disponíveis, indicando possível desatualização e exibindo a data e a hora da última atualização bem-sucedida. Novas transferências exigem conexão. Ao reabrir o aplicativo, o acesso à carteira exige confirmação online da [sessão](#sessão), conforme a P-03. As regras de consulta e atualização do cache estão em [Persistência local](#persistência-local).
 
 Os detalhes de persistência, cálculo do saldo e implementação do sorteio
 ficam para o planejamento técnico.
@@ -92,3 +92,16 @@ As regras se aplicam às transferências internas do primeiro MVP funcional.
 
 A escolha do banco e dos mecanismos de transação e controle de concorrência
 fica para o planejamento técnico na P-10. O contrato interno fica para a P-11.
+
+## Persistência local
+
+Decisão aprovada para a P-08 no [registro de pendências](PENDENCIAS.md).
+
+- **Cache de leitura.** O Room guarda os últimos dados de [saldo e extrato](#saldo-e-extrato) recebidos do backend para a conta autenticada, com a data e a hora da última atualização bem-sucedida. O backend confirma o saldo e as transferências. Uma consulta bem-sucedida atualiza os dados locais. Após uma transferência confirmada, o app busca o saldo e o extrato atualizados.
+- **Queda de conexão.** Se a carteira já estiver aberta com sessão confirmada, o app pode exibir os últimos dados disponíveis, com aviso de possível desatualização e a data e a hora da última atualização bem-sucedida. Se não houver dados locais, o app informa que ainda não há dados disponíveis offline. Nesse caso, não inventa um saldo nem apresenta um extrato vazio como se tivesse sido confirmado pelo backend.
+- **Atualização com a carteira aberta.** Quando a conexão voltar, o app tenta atualizar saldo e extrato automaticamente. Ao abrir ou retomar a carteira com conexão, pode verificar se os dados precisam de atualização. Se a atualização falhar, mantém os últimos dados disponíveis com o aviso de desatualização e oferece a opção de tentar novamente manualmente. A sincronização em segundo plano com WorkManager fica fora do primeiro MVP.
+- **Sessão e transferências.** Ao reabrir o app, o acesso à carteira exige confirmação online da [sessão](#sessão). Ao sair da conta, o app remove os dados locais associados ao usuário, conforme a P-03. O app não cria nem enfileira transferências offline. Nas transferências online, o backend faz a validação definitiva do saldo.
+
+A estrutura das tabelas, a observação da conectividade, o fluxo de
+atualização e a separação dos dados por conta ficam para o planejamento
+técnico.
