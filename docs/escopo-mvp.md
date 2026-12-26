@@ -47,3 +47,16 @@ Decisão aprovada para a P-04 no [registro de pendências](PENDENCIAS.md).
 
 Os detalhes de persistência, cálculo do saldo e implementação do sorteio
 ficam para o planejamento técnico.
+
+## Destinatários e valores
+
+Decisão aprovada para a P-05 no [registro de pendências](PENDENCIAS.md).
+As regras se aplicam às transferências internas do primeiro MVP funcional.
+
+- **Busca e identificação.** O usuário busca pelo endereço de e-mail completo cadastrado no aplicativo. Quando encontra um destinatário, o app exibe seu nome e o e-mail parcialmente mascarado para confirmação. O app não exibe uma lista pública de usuários nem permite transferências para a própria conta.
+- **Valores e taxas.** O valor mínimo é R$ 0,01. O máximo é o saldo disponível no momento da validação, sem limite adicional no primeiro MVP. As transferências internas fictícias não têm taxa.
+- **Validação.** A interface pode usar o saldo exibido para validar o valor. O backend faz a validação definitiva antes de efetivar a transferência.
+
+Os controles de acesso e de tentativas na busca ficam para o planejamento
+técnico, considerando o risco de revelar se uma conta existe. A atomicidade
+e a idempotência das transferências continuam pendentes na P-07.
