@@ -20,5 +20,18 @@ A ausência do CPF e da recuperação de senha altera o recorte do MVP funcional
 em relação ao [protótipo original](SPEC.md), que prevê CPF no cadastro (§ 5.3)
 e o link “Esqueci minha senha” no login (§ 5.2).
 
-As regras de sessão, incluindo expiração, restauração e logout, continuam
-pendentes na P-03.
+O comportamento após a autenticação está descrito em [Sessão](#sessão).
+
+## Sessão
+
+Decisão aprovada para a P-03 no [registro de pendências](PENDENCIAS.md).
+
+- Após login ou cadastro bem-sucedido, o aplicativo abre a carteira e preserva a sessão no dispositivo.
+- Ao reabrir, o aplicativo tenta restaurar a sessão e exige conexão para confirmá-la. Se a sessão for válida, abre a carteira sem solicitar novo login. Se estiver expirada ou tiver sido revogada, direciona o usuário ao login.
+- Se faltar conexão ou ocorrer uma falha de comunicação durante a confirmação, o aplicativo informa o problema e oferece a opção “Tentar novamente”. Uma falha de rede não é tratada como sessão expirada.
+- Ao sair da conta, o aplicativo encerra a sessão, remove as credenciais e os dados locais associados à conta e retorna à tela de login.
+
+A implementação, o armazenamento e a renovação da sessão, os tipos de
+token e os tempos de expiração ficam para o planejamento técnico.
+O comportamento do saldo e do extrato sem conexão continua pendente
+na P-04.

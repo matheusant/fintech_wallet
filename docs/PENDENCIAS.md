@@ -9,7 +9,7 @@ aprovada e sua referência no requisito ou no registro de arquitetura pertinente
 | --- | --- | --- | --- | --- | --- |
 | P-01 | Escopo funcional | §§ 5.4, 11, 13 e 14 | [Escopo aprovado do primeiro MVP funcional](escopo-mvp.md). | Esclarecimento de ambiguidades | Resolvida |
 | P-02 | Login, cadastro e perfil | §§ 4, 5.2, 5.3, 5.12, 8 e 13 | [Decisão aprovada de cadastro e login](escopo-mvp.md#cadastro-e-login). | Esclarecimento de ambiguidades | Resolvida |
-| P-03 | Sessão | §§ 5.2, 5.12 e 8 | Definir o ciclo da sessão, incluindo expiração, restauração e saída. | Esclarecimento de ambiguidades | Aberta |
+| P-03 | Sessão | §§ 5.2, 5.12 e 8 | [Decisão aprovada sobre a sessão](escopo-mvp.md#sessão). | Esclarecimento de ambiguidades | Resolvida |
 | P-04 | Saldo e extrato | §§ 5.4–5.6, 7 e 8 | Definir saldo inicial, regras de cálculo, ordenação, combinação de filtros e quais dados podem ser exibidos offline. | Esclarecimento de ambiguidades | Aberta |
 | P-05 | Destinatários e valores | §§ 5.7–5.9 | Definir critérios de busca e visibilidade de destinatários, limites e taxas. | Esclarecimento de ambiguidades | Aberta |
 | P-06 | Status e comprovante | §§ 5.6, 5.9–5.11, 8, 11 e 13 | Definir transições de status e disponibilidade do comprovante. O fluxo C inclui comprovante e a lista de telas obrigatórias da seção 11 o omite. | Esclarecimento de ambiguidades | Aberta |
