@@ -5,7 +5,7 @@ Decisão aprovada para a P-01 no [registro de pendências](PENDENCIAS.md).
 - **Funcionalidades incluídas.** Cadastro, login, conta fictícia, consulta de saldo, extrato e transferências internas entre usuários fictícios do aplicativo.
 - **Saldo inicial.** Cada conta recebe um saldo fictício para testes, conforme a regra em [Saldo e extrato](#saldo-e-extrato).
 - **Adicionar dinheiro.** A funcionalidade fica fora do primeiro MVP. O botão não deve aparecer nessa versão.
-- **Pluggy e Kobana.** As integrações ficam para incrementos posteriores. Os recursos de cada provedor serão confirmados na documentação oficial antes da definição das integrações, conforme a P-09.
+- **Pluggy e Kobana.** As integrações ficam para incrementos posteriores, na ordem descrita em [Integrações sandbox](#integrações-sandbox).
 
 ## Cadastro e login
 
@@ -105,3 +105,36 @@ Decisão aprovada para a P-08 no [registro de pendências](PENDENCIAS.md).
 A estrutura das tabelas, a observação da conectividade, o fluxo de
 atualização e a separação dos dados por conta ficam para o planejamento
 técnico.
+
+## Integrações sandbox
+
+Decisão aprovada para a P-09 no [registro de pendências](PENDENCIAS.md).
+
+### Ordem dos incrementos
+
+1. Concluir o primeiro MVP da carteira fictícia com transferências internas, conforme a P-01.
+2. Em um incremento posterior, integrar a Pluggy para consultar contas, saldos e movimentações de uma instituição simulada em sandbox, após confirmar o suporte a essas consultas.
+3. Em outro incremento posterior, integrar a Kobana para simular uma transferência Pix externa em sandbox e acompanhar seu resultado, após confirmar o suporte à operação.
+
+### Separação dos ambientes
+
+- O backend do Fintech Wallet controla a carteira fictícia própria e suas transferências internas.
+- Os dados consultados pela Pluggy representam uma conta externa simulada.
+- As operações realizadas na Kobana representam operações externas no sandbox da Kobana.
+
+Qualquer atualização de saldos ou operações entre esses ambientes dependerá
+de uma regra de negócio e de uma integração definidas posteriormente.
+
+### Acompanhamento e validação
+
+A proposta para a Kobana é registrar o identificador retornado pelo provedor
+e acompanhar o resultado por consulta de status e, quando aplicável, webhook.
+
+No início do incremento de cada provedor, reconfirmar suas capacidades e
+condições de acesso na documentação oficial. Antes da implementação,
+confirmar na documentação os estados, a autenticação, a validação dos
+eventos, os requisitos de conta e a operação específica, conforme aplicável,
+e verificar o comportamento no sandbox.
+
+Todas as operações externas do projeto permanecem em sandbox e usam dados
+fictícios.
