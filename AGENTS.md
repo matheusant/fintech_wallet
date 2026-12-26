@@ -17,22 +17,26 @@ dependências exigem aprovação explícita.
 
 ## Idioma e controle de versão
 
-Escreva a documentação do projeto, incluindo o README, e explique as
-decisões técnicas em português do Brasil.
+Escreva em português do Brasil o README, a documentação de configuração e
+desenvolvimento, as explicações sobre decisões técnicas e todos os textos
+visíveis ao usuário, incluindo os valores dos recursos de texto da interface.
 
-Escreva as mensagens de commit em português do Brasil e siga a convenção
-Conventional Commits. Mantenha os tipos padronizados em inglês: `feat`,
-`fix`, `docs`, `chore`, `test`, `refactor`, `ci` e `build`. Use o formato
-`tipo(escopo): descrição`, com escopo opcional. Quando houver corpo na
-mensagem, escreva-o também em português do Brasil.
+Use inglês nos identificadores técnicos, incluindo nomes de classes,
+interfaces, funções, métodos, propriedades, variáveis, pacotes, arquivos de
+código, testes e recursos.
 
-Exemplos:
+Siga Conventional Commits no formato `tipo(escopo): descrição`, com escopo
+opcional. Escreva a descrição e o corpo da mensagem em português do Brasil.
+Mantenha os tipos padronizados em inglês (`feat`, `fix`, `docs`, `chore`,
+`test`, `refactor`, `ci` e `build`).
 
-- `feat(extrato): adicionar filtro por período`
-- `fix(sessao): tratar autenticação expirada`
+### Exemplos
+
+- `feat(statement): adicionar filtro por período`
+- `fix(session): tratar autenticação expirada`
 - `docs(readme): traduzir a apresentação do projeto`
-- `chore(repositorio): organizar regras de exclusão`
-- `test(transferencia): cobrir tentativa de envio duplicado`
+- `chore(repo): organizar regras de exclusão`
+- `test(transfer): cobrir tentativa de envio duplicado`
 
 Obtenha autorização explícita do responsável pelo projeto antes de
 executar qualquer commit ou push.
