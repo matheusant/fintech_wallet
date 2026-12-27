@@ -92,7 +92,8 @@ As regras se aplicam às transferências internas do primeiro MVP funcional.
 
 A [P-10 aprova PostgreSQL como banco do backend](decisoes/p-10-postgresql.md).
 Os mecanismos de transação e controle de concorrência ficam para o
-planejamento técnico. O contrato interno fica para a P-11.
+planejamento técnico. A [P-11 registra os princípios do contrato interno](contrato-interno.md),
+que será detalhado e revisado no planejamento de cada funcionalidade.
 
 ## Persistência local
 
