@@ -22,7 +22,7 @@ fictícios e nunca movimentará dinheiro real.
 | Área | Configurado hoje | Planejado |
 | --- | --- | --- |
 | Android | Kotlin, Gradle, Jetpack Compose e Material 3 | MVVM, Clean Architecture, Hilt, Retrofit, OkHttp, Coroutines, Flow, StateFlow, Room e Navigation Compose |
-| Backend | — | Python e FastAPI. O banco de dados ainda será definido. |
+| Backend | — | Python, FastAPI e PostgreSQL |
 | Integrações externas | — | Pluggy e Kobana em ambiente sandbox. Os recursos disponíveis serão confirmados na documentação oficial de cada provedor. |
 
 O aplicativo Android usará MVVM e Clean Architecture para separar

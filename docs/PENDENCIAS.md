@@ -16,5 +16,5 @@ aprovada e sua referência no requisito ou no registro de arquitetura pertinente
 | P-07 | Registro de movimentações | §§ 5.4–5.6, 5.8, 5.9 e 8 | [Decisão aprovada sobre o registro de movimentações](escopo-mvp.md#registro-de-movimentações). | Planejamento técnico | Resolvida |
 | P-08 | Persistência local | §§ 5.4 e 8 | [Decisão aprovada sobre persistência local](escopo-mvp.md#persistência-local). | Planejamento técnico | Resolvida |
 | P-09 | Pluggy e Kobana | §§ 1, 5.6, 5.7, 8 e 10. Provedores indicados na solicitação do projeto. | [Decisão aprovada sobre as integrações sandbox](escopo-mvp.md#integrações-sandbox). | Planejamento técnico | Resolvida |
-| P-10 | Banco do backend | §§ 5.4–5.6, 5.8 e 5.9. Escolha delegada ao planejamento técnico na solicitação do projeto. | Registrar a escolha do banco, considerando transações e concorrência entre débitos. | Planejamento técnico | Aberta |
+| P-10 | Banco do backend | §§ 5.4–5.6, 5.8 e 5.9. Escolha delegada ao planejamento técnico na solicitação do projeto. | [Decisão aprovada sobre PostgreSQL](decisoes/p-10-postgresql.md). | Planejamento técnico | Resolvida |
 | P-11 | Contrato interno | §§ 5.2, 5.4–5.10 e 8. FastAPI indicado na solicitação do projeto. | Definir o contrato entre Android e FastAPI após a aprovação das regras de negócio. | Planejamento técnico | Aberta |
