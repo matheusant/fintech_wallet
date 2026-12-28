@@ -1,5 +1,5 @@
 # Android Studio and Gradle
-/.idea/
+.idea/
 *.iml
 .gradle/
 build/
